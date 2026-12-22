@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abdullah Bashir Yasmin</title>
-<meta name="claude:search" content="Personal portfolio website of a backend developer who works with Python and Django. Visitors play Connect Four against a bot from one of the projects, then read about a private document assistant, a restaurant ordering app and a blockchain marketplace, with links to the code. Yellow, blue and red, styled after the board game. Also a developer CV page or project showcase.">
+<meta name="claude:search" content="Personal portfolio website of a backend developer who works with Python and Django. Visitors play Connect Four against a bot from one of the projects, then see the current work in progress, a private document assistant, and finished projects such as a restaurant ordering app and a blockchain marketplace, with links to the code. Yellow, blue and red, styled after the board game. Also a developer CV page or project showcase.">
 <meta name="description" content="Backend developer working with Python and Django. Projects, code and a Connect Four bot you can play.">
 <meta property="og:title" content="Abdullah Bashir Yasmin, backend developer">
 <meta property="og:description" content="Projects, code and a Connect Four bot you can play.">
@@ -69,13 +69,29 @@ nav a:hover{text-decoration:underline}
 /* Projects */
 .work{display:grid;gap:clamp(64px,8vw,112px)}
 .work article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
-.work article:nth-child(odd) .text{order:2}
+.work article:nth-of-type(even) .text{order:2}
 .text{display:grid;gap:16px}
 .meta{color:var(--soft);font-size:15px}
 .pic{border-radius:24px;padding:clamp(18px,3vw,36px)}
 .pic h3{margin-bottom:16px}
 
-.doc{background:var(--blue);color:#fff}
+.work>h2{margin-bottom:calc(-1*clamp(24px,3vw,56px))}
+.badge{justify-self:start;width:fit-content;padding:4px 14px;border-radius:16px;font-size:15px;font-weight:700;background:var(--panel);color:var(--ink)}
+.wip{display:flex;align-items:center;gap:10px;padding:8px 20px;border-radius:24px;font-size:18px;background:var(--yellow);color:var(--night)}
+.wip::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.work .text h3{font-size:clamp(26px,3vw,34px);line-height:1.1}
+.now{background:var(--blue);color:#fff}
+.now h2{margin:18px 0 clamp(24px,4vw,44px);font-size:clamp(34px,5vw,52px)}
+.now .lead{font-size:19px}
+.now .meta{color:#dbe5ff}
+.now .links a{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
+.now .links a:hover{background:#fff;border-color:#fff}
+.steps{list-style:none;margin:4px 0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 16px;border-radius:12px;background:var(--deep)}
+.steps .next{background:var(--yellow);color:var(--night)}
+
+.doc{background:var(--deep);color:#fff}
 .doc ol,.escrow ol,.ticket ol{list-style:none;margin:0;padding:0}
 .doc ol{display:grid;gap:8px}
 .doc li{background:#fff;color:var(--night);border-radius:12px;padding:10px 16px;line-height:1.4}
@@ -91,8 +107,8 @@ nav a:hover{text-decoration:underline}
 .ticket li{display:flex;align-items:center;gap:12px;padding:5px 0}
 .ticket li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2px solid #8b94b5}
 .ticket .done::before{background:var(--blue);border-color:var(--blue)}
-.ticket .now{font-weight:700}
-.ticket .now::before{background:var(--red);border-color:var(--red)}
+.ticket .current{font-weight:700}
+.ticket .current::before{background:var(--red);border-color:var(--red)}
 .ticket small{display:block;margin-top:12px;font-size:14px;color:#4a5375}
 
 .escrow{background:var(--yellow);color:var(--night)}
@@ -126,27 +142,27 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
 
 @media(max-width:760px){
   .split,.work article{grid-template-columns:minmax(0,1fr)}
-  .work article:nth-child(odd) .text{order:0}
+  .work article:nth-of-type(even) .text{order:0}
   .more li{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#board i.last{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#board i.last,.wip::before{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="band hero">
   <nav aria-label="Sections">
-    <a href="#projects">Projects</a>
-    <a href="#more">More code</a>
+    <a href="#now">Now</a>
+    <a href="#projects">Finished</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="split">
     <div class="intro">
       <h1>Abdullah Bashir Yasmin</h1>
-      <p>I’m a backend developer. I’ve spent four years building and maintaining APIs with Python and Django, and I’m now working on search and question answering over private documents.</p>
+      <p>I’m a backend developer. I’ve spent four years building and maintaining APIs with Python and Django, and right now I’m building myDoc, a private assistant that answers questions about your documents.</p>
       <div class="links">
-        <a href="#projects">See my projects</a>
+        <a href="#now">See what I’m building</a>
         <a href="https://github.com/aawan2805">GitHub</a>
         <a href="https://www.linkedin.com/in/abdullah-bashir-yasmin-719a1b111">LinkedIn</a>
       </div>
@@ -163,16 +179,20 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
 </header>
 
 <main>
-<section class="band work" id="projects" aria-label="Projects">
-
-  <article>
+<section class="band now" id="now">
+  <p class="badge wip">Work in progress</p>
+  <h2>What I’m building now: myDoc</h2>
+  <div class="split">
     <div class="text">
-      <h2>myDoc</h2>
-      <p class="meta">2026, in progress. Python, FastAPI, PostgreSQL with pgvector, Celery, Redis, Ollama, Docker</p>
-      <p>Ask a question about your own documents and get an answer with the passages it came from. The language models run locally, so ID numbers and contracts never leave your machine.</p>
-      <p>Uploading and asking both work today. The next step is measuring how good the answers are.</p>
+      <p class="lead">Ask a question about your own documents and get an answer with the passages it came from. The language models run locally, so ID numbers and contracts never leave your machine.</p>
+      <ul class="steps">
+        <li class="done"><b>Upload and process documents</b><span>Done</span></li>
+        <li class="done"><b>Ask questions and get sources</b><span>Done</span></li>
+        <li class="next"><b>Measure how good the answers are</b><span>Up next</span></li>
+      </ul>
       <p>I build it with Claude as a coding partner. I make the design decisions and review the code, and I wrote the question endpoint myself.</p>
-      <p><a href="https://github.com/aawan2805/myDoc">myDoc on GitHub</a></p>
+      <p class="meta">Started in 2026. Python, FastAPI, PostgreSQL with pgvector, Celery, Redis, Ollama, Docker</p>
+      <div class="links"><a href="https://github.com/aawan2805/myDoc">Follow it on GitHub</a></div>
     </div>
     <div class="pic doc">
       <h3>When you upload a file</h3>
@@ -187,11 +207,16 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
         <li class="out"><b>Llama 3.2 writes the answer</b>Returned with its sources</li>
       </ol>
     </div>
-  </article>
+  </div>
+</section>
+
+<section class="band work" id="projects">
+  <h2>Finished projects</h2>
 
   <article>
     <div class="text">
-      <h2>EasyOrder</h2>
+      <p class="badge">Finished</p>
+      <h3>EasyOrder</h3>
       <p class="meta">2023, final degree project. Django, Django REST Framework, Channels, PostgreSQL, Redis, React</p>
       <p>Ordering for restaurants. Customers scan a QR code at the restaurant, choose from the menu on their phone, leave out ingredients they don’t want, and follow the order until it’s ready.</p>
       <p>The restaurant gets its own panel for dishes, categories and sales. New orders appear there over WebSockets, without reloading the page.</p>
@@ -201,7 +226,7 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
       <div class="ticket">
         <h3>Your order</h3>
         <dl><dt>2 × Margherita, no basil</dt><dd>€19.00</dd><dt>1 × Lemonade</dt><dd>€3.50</dd><dt><b>Total</b></dt><dd><b>€22.50</b></dd></dl>
-        <ol><li class="done">Placed</li><li class="done">Accepted</li><li class="now">Preparing</li><li>Ready to collect</li><li>Delivered</li></ol>
+        <ol><li class="done">Placed</li><li class="done">Accepted</li><li class="current">Preparing</li><li>Ready to collect</li><li>Delivered</li></ol>
         <small>Example order, showing the five states an order goes through.</small>
       </div>
     </div>
@@ -209,7 +234,8 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
 
   <article>
     <div class="text">
-      <h2>Decentralized marketplace</h2>
+      <p class="badge">Finished</p>
+      <h3>Decentralized marketplace</h3>
       <p class="meta">2024. Solidity, Hardhat, React, Ethers.js, Celo Alfajores testnet</p>
       <p>Buying physical goods from strangers, with a smart contract holding the money. The seller is paid only once the buyer confirms the delivery.</p>
       <p>If something goes wrong, both sides submit proof and an arbitrator decides who gets the funds. The tests cover purchases, cancellations, shipping and both dispute outcomes.</p>
@@ -230,7 +256,7 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
 </section>
 
 <section class="band more" id="more">
-  <h2>More code</h2>
+  <h2>Smaller finished projects</h2>
   <ul>
     <li><h3><a href="https://github.com/aawan2805/LOAL">Lines of Action player</a></h3><p>A bot for the board game Lines of Action. It searches with alpha-beta pruning and remembers positions with Zobrist hashing. Written with a classmate.</p><span>Java, 2022</span></li>
     <li><h3><a href="https://github.com/PTIN2022/gesys-backend">GeSyS backend</a></h3><p>An early backend for a university team project: user registration, login and permissions.</p><span>Django REST, 2022</span></li>
