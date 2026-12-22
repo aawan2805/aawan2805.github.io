@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdullah Bashir Yasmin</title>
+<meta name="claude:search" content="Personal portfolio website of a backend developer who works with Python and Django. Visitors play Connect Four against a bot from one of the projects, then read about a private document assistant, a restaurant ordering app and a blockchain marketplace, with links to the code. Yellow, blue and red, styled after the board game. Also a developer CV page or project showcase.">
+<meta name="description" content="Backend developer working with Python and Django. Projects, code and a Connect Four bot you can play.">
+<meta property="og:title" content="Abdullah Bashir Yasmin, backend developer">
+<meta property="og:description" content="Projects, code and a Connect Four bot you can play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffcf24'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0b1330);--ink:light-dark(#111a3a,#eef1ff);--soft:light-dark(#4a5375,#b4bde0);
+  --line:light-dark(#d5daea,#2b3869);--panel:light-dark(#eef2ff,#141f4a);--link:light-dark(#1a45c4,#9db6ff);
+  --yellow:#ffcf24;--blue:#1d4ed8;--deep:#0f2a80;--red:#e02d2d;--night:#111a3a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,52px)}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(48px,7vw,96px) max(16px,calc((100vw - 1180px)/2))}
+@media(max-width:1240px){.band{padding-inline:clamp(16px,4vw,32px)}}
+
+/* First screen */
+.hero{background:var(--yellow);color:var(--night);padding-top:0}
+.hero a{color:var(--night)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:14px;margin-bottom:clamp(20px,4vw,48px);font-weight:500}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.intro{display:grid;gap:20px}
+.intro p{font-size:19px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;font-weight:500;text-decoration:none;border:2px solid var(--night)}
+.links a:first-child{background:var(--night);color:#fff}
+.links a:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Connect Four */
+.game{display:grid;gap:14px;justify-items:center}
+.stand{position:relative;width:min(100%,480px);padding-bottom:22px}
+.stand::before,.stand::after{content:"";position:absolute;bottom:0;width:13%;height:52%;background:#1238a3;border-radius:10px 10px 6px 6px}
+.stand::before{left:-2.5%}.stand::after{right:-2.5%}
+#board{position:relative;z-index:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:2.6%;border-radius:18px;background:linear-gradient(#2c62f0,#1d4ed8);box-shadow:inset 0 3px 0 #6f97ff,inset 0 -6px 0 #1238a3}
+#board button{display:grid;gap:7px;padding:4px 3px;border:0;border-radius:10px;background:none;cursor:pointer}
+#board button:hover:not(:disabled){background:#ffffff2e}
+#board button:disabled{cursor:default}
+#board i{display:block;aspect-ratio:1;border-radius:50%;background:var(--deep);box-shadow:inset 0 3px 3px #071a57}
+#board i.you{background:radial-gradient(circle,#e02d2d 52%,#b81f1f 54%)}
+#board i.bot{background:radial-gradient(circle,#ffcf24 52%,#e0a800 54%)}
+#board i.you,#board i.bot{box-shadow:inset 0 2px 0 #ffffff80}
+#board i.last{animation:drop .32s ease-in}
+#board i.win{outline:4px solid #fff;outline-offset:-2px}
+@keyframes drop{from{transform:translateY(-220%)}}
+.say{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+#status{font-weight:700}
+#again{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--night);background:none;color:var(--night);cursor:pointer}
+#again:hover{background:var(--night);color:#fff}
+.game small{font-size:15px;text-align:center;max-width:46ch}
+
+/* Projects */
+.work{display:grid;gap:clamp(64px,8vw,112px)}
+.work article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.work article:nth-child(odd) .text{order:2}
+.text{display:grid;gap:16px}
+.meta{color:var(--soft);font-size:15px}
+.pic{border-radius:24px;padding:clamp(18px,3vw,36px)}
+.pic h3{margin-bottom:16px}
+
+.doc{background:var(--blue);color:#fff}
+.doc ol,.escrow ol,.ticket ol{list-style:none;margin:0;padding:0}
+.doc ol{display:grid;gap:8px}
+.doc li{background:#fff;color:var(--night);border-radius:12px;padding:10px 16px;line-height:1.4}
+.doc li b,.escrow li b{display:block}
+.doc ol+h3{margin-top:26px}
+.doc .out{background:var(--yellow)}
+
+.food{background:var(--red);display:grid;place-items:center}
+.ticket{width:min(100%,340px);background:#fff;color:var(--night);padding:24px 22px 34px;border-radius:6px 6px 0 0;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.ticket dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:14px 0;padding-block:14px;border-block:2px dashed #b9c0d8}
+.ticket dd{margin:0;font-variant-numeric:tabular-nums}
+.ticket li{display:flex;align-items:center;gap:12px;padding:5px 0}
+.ticket li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2px solid #8b94b5}
+.ticket .done::before{background:var(--blue);border-color:var(--blue)}
+.ticket .now{font-weight:700}
+.ticket .now::before{background:var(--red);border-color:var(--red)}
+.ticket small{display:block;margin-top:12px;font-size:14px;color:#4a5375}
+
+.escrow{background:var(--yellow);color:var(--night)}
+.escrow li{background:#fff;border-radius:12px;padding:10px 16px;line-height:1.4}
+.escrow li+li{margin-top:22px;position:relative}
+.escrow li+li::before{content:"";position:absolute;top:-22px;left:28px;height:22px;border-left:3px solid var(--night)}
+.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;position:relative}
+.ends::before{content:"";position:absolute;top:-22px;left:28px;height:22px;border-left:3px solid var(--night)}
+.ends div{border-radius:12px;padding:12px 16px;line-height:1.4;color:#fff;background:var(--blue)}
+.ends div+div{background:var(--red)}
+.ends b{display:block}
+
+/* Smaller projects */
+.more{background:var(--panel)}
+.more ul{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--ink)}
+.more li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) minmax(0,3fr);gap:6px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.more li span{color:var(--soft);font-size:15px}
+
+/* About and footer */
+.about{background:var(--blue);color:#fff}
+.about .split{align-items:start}
+.about .intro p{font-size:18px}
+.about dl{margin:0;display:grid;gap:18px}
+.about dt{font-weight:700}
+.about dd{margin:2px 0 0}
+footer{background:var(--night);color:#fff}
+footer .links{margin-top:24px}
+footer .links a{border-color:#fff;color:#fff}
+footer .links a:first-child{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
+footer .links a:first-child:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+@media(max-width:760px){
+  .split,.work article{grid-template-columns:minmax(0,1fr)}
+  .work article:nth-child(odd) .text{order:0}
+  .more li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#board i.last{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#more">More code</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="split">
+    <div class="intro">
+      <h1>Abdullah Bashir Yasmin</h1>
+      <p>I’m a backend developer. I’ve spent four years building and maintaining APIs with Python and Django, and I’m now working on search and question answering over private documents.</p>
+      <div class="links">
+        <a href="#projects">See my projects</a>
+        <a href="https://github.com/aawan2805">GitHub</a>
+        <a href="https://www.linkedin.com/in/abdullah-bashir-yasmin-719a1b111">LinkedIn</a>
+      </div>
+    </div>
+    <div class="game">
+      <div class="stand"><div id="board" role="group" aria-label="Connect Four board"></div></div>
+      <div class="say">
+        <span id="status" role="status">Your move. You play red.</span>
+        <button id="again" type="button">New game</button>
+      </div>
+      <small>The bot is one a classmate and I wrote in Java at university, ported to JavaScript for this page. <a href="https://github.com/aawan2805/Connecta4">Read the original</a></small>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band work" id="projects" aria-label="Projects">
+
+  <article>
+    <div class="text">
+      <h2>myDoc</h2>
+      <p class="meta">2026, in progress. Python, FastAPI, PostgreSQL with pgvector, Celery, Redis, Ollama, Docker</p>
+      <p>Ask a question about your own documents and get an answer with the passages it came from. The language models run locally, so ID numbers and contracts never leave your machine.</p>
+      <p>Uploading and asking both work today. The next step is measuring how good the answers are.</p>
+      <p>I build it with Claude as a coding partner. I make the design decisions and review the code, and I wrote the question endpoint myself.</p>
+      <p><a href="https://github.com/aawan2805/myDoc">myDoc on GitHub</a></p>
+    </div>
+    <div class="pic doc">
+      <h3>When you upload a file</h3>
+      <ol>
+        <li><b>The API checks it</b>PDF, text or Markdown, with duplicates rejected</li>
+        <li><b>A background worker splits it</b>Chunks of up to 1,500 characters</li>
+        <li><b>Each chunk becomes a vector</b>EmbeddingGemma, stored in PostgreSQL</li>
+      </ol>
+      <h3>When you ask a question</h3>
+      <ol>
+        <li><b>The closest chunks are found</b>Cosine distance in pgvector</li>
+        <li class="out"><b>Llama 3.2 writes the answer</b>Returned with its sources</li>
+      </ol>
+    </div>
+  </article>
+
+  <article>
+    <div class="text">
+      <h2>EasyOrder</h2>
+      <p class="meta">2023, final degree project. Django, Django REST Framework, Channels, PostgreSQL, Redis, React</p>
+      <p>Ordering for restaurants. Customers scan a QR code at the restaurant, choose from the menu on their phone, leave out ingredients they don’t want, and follow the order until it’s ready.</p>
+      <p>The restaurant gets its own panel for dishes, categories and sales. New orders appear there over WebSockets, without reloading the page.</p>
+      <p><a href="https://github.com/aawan2805/easyorder">Backend on GitHub</a><br><a href="https://github.com/aawan2805/easyorder_webapp">Customer web app on GitHub</a></p>
+    </div>
+    <div class="pic food">
+      <div class="ticket">
+        <h3>Your order</h3>
+        <dl><dt>2 × Margherita, no basil</dt><dd>€19.00</dd><dt>1 × Lemonade</dt><dd>€3.50</dd><dt><b>Total</b></dt><dd><b>€22.50</b></dd></dl>
+        <ol><li class="done">Placed</li><li class="done">Accepted</li><li class="now">Preparing</li><li>Ready to collect</li><li>Delivered</li></ol>
+        <small>Example order, showing the five states an order goes through.</small>
+      </div>
+    </div>
+  </article>
+
+  <article>
+    <div class="text">
+      <h2>Decentralized marketplace</h2>
+      <p class="meta">2024. Solidity, Hardhat, React, Ethers.js, Celo Alfajores testnet</p>
+      <p>Buying physical goods from strangers, with a smart contract holding the money. The seller is paid only once the buyer confirms the delivery.</p>
+      <p>If something goes wrong, both sides submit proof and an arbitrator decides who gets the funds. The tests cover purchases, cancellations, shipping and both dispute outcomes.</p>
+      <p><a href="https://github.com/aawan2805/marketplace_dapp">Marketplace on GitHub</a></p>
+    </div>
+    <div class="pic escrow">
+      <h3>Where the money is</h3>
+      <ol>
+        <li><b>Item bought</b>The contract holds the payment. The buyer has 15 minutes to cancel.</li>
+        <li><b>Item shipped</b>The seller adds a tracking number.</li>
+      </ol>
+      <div class="ends">
+        <div><b>Delivered</b>The buyer confirms and the seller is paid.</div>
+        <div><b>Disputed</b>The arbitrator pays the seller or refunds the buyer.</div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="band more" id="more">
+  <h2>More code</h2>
+  <ul>
+    <li><h3><a href="https://github.com/aawan2805/LOAL">Lines of Action player</a></h3><p>A bot for the board game Lines of Action. It searches with alpha-beta pruning and remembers positions with Zobrist hashing. Written with a classmate.</p><span>Java, 2022</span></li>
+    <li><h3><a href="https://github.com/PTIN2022/gesys-backend">GeSyS backend</a></h3><p>An early backend for a university team project: user registration, login and permissions.</p><span>Django REST, 2022</span></li>
+    <li><h3><a href="https://github.com/aawan2805/practica_django">Barcelona libraries</a></h3><p>A database course project that models the city’s libraries, their opening hours and their materials.</p><span>Django, PostgreSQL, 2022</span></li>
+    <li><h3><a href="https://github.com/aawan2805/RESTcalculator">REST calculator</a></h3><p>A small calculator API with a history of operations, from a distributed systems lab.</p><span>Java, Spring, 2023</span></li>
+  </ul>
+</section>
+
+<section class="band about" id="about">
+  <div class="split">
+    <div class="intro">
+      <h2>About me</h2>
+      <p>My day-to-day work is Django: designing endpoints, keeping them running, and talking to the teams that depend on them.</p>
+      <p>In my own time I go deeper into what sits around the API, such as databases, background jobs and running language models locally. myDoc is where I practise all of it.</p>
+    </div>
+    <dl>
+      <div><dt>Backend</dt><dd>Python, Django, Django REST Framework, FastAPI, Celery</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL, pgvector, Redis, SQLAlchemy</dd></div>
+      <div><dt>Frontend</dt><dd>React, JavaScript, HTML and CSS</dd></div>
+      <div><dt>Also used in projects</dt><dd>Docker, Java, Solidity, Ollama</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <h2>Get in touch</h2>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/abdullah-bashir-yasmin-719a1b111">Message me on LinkedIn</a>
+    <a href="https://github.com/aawan2805">GitHub</a>
+  </div>
+</footer>
+
+<script>
+{
+  // Port of ConectaBroIO.java (github.com/aawan2805/Connecta4).
+  // Row 0 is the bottom row. 1 = visitor (red), -1 = bot (yellow), 0 = empty.
+  const N = 8, DEPTH = 4, YOU = 1, BOT = -1;
+  const el = document.getElementById('board'), status = document.getElementById('status');
+  let grid, last, over, busy, turn = 0;
+
+  const at = (g, r, c) => g[r * N + c];
+  const canPlay = (g, c) => at(g, N - 1, c) === 0;
+  const canMove = g => g.includes(0);
+  const play = (g, c, who) => {
+    for (let r = 0; r < N; r++) if (!at(g, r, c)) { g[r * N + c] = who; return r; }
+  };
+  const after = (g, c, who) => { const h = g.slice(); play(h, c, who); return h; };
+
+  // Cells of the four-in-a-row that passes through the top disc of column c, or null.
+  const winLine = (g, c) => {
+    let r = N - 1;
+    while (r >= 0 && !at(g, r, c)) r--;
+    if (r < 0) return null;
+    const who = at(g, r, c);
+    for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+      const cells = [r * N + c];
+      for (const s of [1, -1])
+        for (let i = r + dr * s, j = c + dc * s; i >= 0 && i < N && j >= 0 && j < N && at(g, i, j) === who; i += dr * s, j += dc * s)
+          cells.push(i * N + j);
+      if (cells.length >= 4) return cells;
+    }
+    return null;
+  };
+
+  // Heuristic: from every cell, look in four directions for matching discs and room to finish a four.
+  const free = (g, r, c, dr, dc, found) => {
+    let n = 0;
+    for (let i = 0; i < 4 - found && r < N && c < N && c >= 0 && !at(g, r, c); i++, r += dr, c += dc) n++;
+    return n;
+  };
+  const score = (found, sign, room) => sign * 10 ** (Math.min(found, 4) - 1) * (4 - room);
+  // [scan direction, reach, direction in which the free cells are counted], as in the original.
+  const LOOK = [[1, 0, 3, 1, 0], [0, 1, 3, 0, 1], [1, -1, N, 1, 1], [1, 1, N, 1, -1]];
+  const evaluate = (g, me) => {
+    let h = 0;
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const own = at(g, r, c), sign = own === me ? 1 : -1;
+      for (const [dr, dc, reach, fr, fc] of LOOK) {
+        let found = 1, room = 0;
+        for (let k = 1, i = r + dr, j = c + dc; k <= reach && i < N && j < N && j >= 0; k++, i += dr, j += dc) {
+          const v = at(g, i, j);
+          if (v === own) found++;
+          else if (v === 0) room = free(g, i, j, fr, fc, found);
+        }
+        h += score(found, sign, room);
+      }
+    }
+    return h;
+  };
+
+  const minimise = (g, a, b, depth, me) => {
+    if (!depth || !canMove(g)) return evaluate(g, me);
+    for (let c = 0; c < N; c++) if (canPlay(g, c)) {
+      const h = after(g, c, -me);
+      if (winLine(h, c)) return -Infinity;
+      b = Math.min(b, maximise(h, a, b, depth - 1, me));
+      if (b <= a) return b;
+    }
+    return b;
+  };
+  const maximise = (g, a, b, depth, me) => {
+    if (!depth || !canMove(g)) return evaluate(g, me);
+    for (let c = 0; c < N; c++) if (canPlay(g, c)) {
+      const h = after(g, c, me);
+      if (winLine(h, c)) return Infinity;
+      a = Math.max(a, minimise(h, a, b, depth - 1, me));
+      if (a >= b) return a;
+    }
+    return a;
+  };
+  const choose = (g, me) => {
+    let best = -Infinity, col = 0;
+    for (let c = 0; c < N; c++) if (canPlay(g, c)) {
+      const h = after(g, c, me);
+      if (winLine(h, c)) return c;
+      const v = minimise(h, -Infinity, Infinity, DEPTH - 1, me);
+      if (v > best || !canPlay(g, col)) { col = c; best = v; }
+    }
+    return col;
+  };
+
+  // The board: one button per column, so it also works with a keyboard.
+  el.innerHTML = Array.from({ length: N }, (_, c) =>
+    `<button type="button" id="col-${c + 1}">${'<i></i>'.repeat(N)}</button>`).join('');
+  const cols = [...el.children];
+
+  const draw = (win = []) => cols.forEach((b, c) => {
+    let red = 0, yellow = 0;
+    [...b.children].forEach((d, k) => {
+      const p = (N - 1 - k) * N + c, v = grid[p];
+      if (v === YOU) red++; else if (v === BOT) yellow++;
+      d.className = (v === YOU ? 'you' : v === BOT ? 'bot' : '') + (p === last ? ' last' : '') + (win.includes(p) ? ' win' : '');
+    });
+    b.disabled = over || !canPlay(grid, c);
+    b.setAttribute('aria-label', `Column ${c + 1}: ${red} red, ${yellow} yellow`);
+  });
+
+  const move = (c, who) => {
+    last = play(grid, c, who) * N + c;
+    const win = winLine(grid, c);
+    over = !!win || !canMove(grid);
+    draw(win || []);
+    if (over) status.textContent = !win ? 'It’s a draw.' : who === YOU ? 'You beat the bot!' : 'The bot wins this one.';
+  };
+
+  const start = opening => {
+    turn++;
+    grid = Array(N * N).fill(0); last = -1; over = busy = false;
+    // The page opens a few moves in; the bot's replies are its own.
+    for (const c of opening) { play(grid, c, YOU); play(grid, choose(grid, BOT), BOT); }
+    draw();
+    status.textContent = 'Your move. You play red.';
+  };
+
+  el.addEventListener('click', e => {
+    const c = cols.indexOf(e.target.closest('button'));
+    if (c < 0 || busy || over || !canPlay(grid, c)) return;
+    move(c, YOU);
+    if (over) return;
+    busy = true;
+    status.textContent = 'The bot is thinking…';
+    const t = turn;
+    setTimeout(() => {
+      if (t !== turn) return; // a new game was started meanwhile
+      move(choose(grid, BOT), BOT);
+      busy = false;
+      if (!over) status.textContent = 'Your move. You play red.';
+    }, 450);
+  });
+  document.getElementById('again').addEventListener('click', () => start([]));
+  start([3, 4, 2, 5]);
+}
+</script>
+</body>
+</html>
