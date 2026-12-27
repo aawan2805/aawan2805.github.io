@@ -88,7 +88,9 @@ nav a:hover{text-decoration:underline}
 .now .links a{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
 .now .links a:hover{background:#fff;border-color:#fff}
 .steps{list-style:none;margin:4px 0;padding:0;display:grid;gap:8px}
-.steps li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 16px;border-radius:12px;background:var(--deep)}
+.steps li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;line-height:1.35;padding:12px 16px;border-radius:12px;background:var(--deep)}
+.steps span{flex:none}
+.steps .done span::before{content:"✓ "}
 .steps .next{background:var(--yellow);color:var(--night)}
 
 .doc{background:var(--deep);color:#fff}
@@ -190,10 +192,14 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
       <ul class="steps">
         <li class="done"><b>Upload and process documents</b><span>Done</span></li>
         <li class="done"><b>Ask questions and get sources</b><span>Done</span></li>
+        <li class="done"><b>Web interface with live progress</b><span>Done</span></li>
+        <li class="done"><b>Tests for the API and the web</b><span>Done</span></li>
         <li class="next"><b>Measure how good the answers are</b><span>Up next</span></li>
+        <li><b>Read scanned documents</b><span>Planned</span></li>
+        <li><b>Deploy it on AWS</b><span>Planned</span></li>
       </ul>
       <p>I build it with Claude as a coding partner. I make the design decisions and review the code, and I wrote the question endpoint myself.</p>
-      <p class="meta">Started in 2026. Python, FastAPI, PostgreSQL with pgvector, Celery, Redis, Ollama, Docker</p>
+      <p class="meta">Started in 2026. Python, FastAPI, PostgreSQL with pgvector, Celery, Redis, Ollama, React, TypeScript, Docker</p>
       <div class="links"><a href="https://github.com/aawan2805/myDoc">Follow it on GitHub</a></div>
     </div>
     <div class="pic doc">
@@ -277,7 +283,7 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
     <dl>
       <div><dt>Backend</dt><dd>Python, Django, Django REST Framework, FastAPI, Celery</dd></div>
       <div><dt>Data</dt><dd>PostgreSQL, pgvector, Redis, SQLAlchemy</dd></div>
-      <div><dt>Frontend</dt><dd>React, JavaScript, HTML and CSS</dd></div>
+      <div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, HTML and CSS</dd></div>
       <div><dt>Also used in projects</dt><dd>Docker, Java, Solidity, Ollama</dd></div>
     </dl>
   </div>
