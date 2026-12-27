@@ -192,7 +192,7 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
       <ul class="steps">
         <li class="done"><b>Upload and process documents</b><span>Done</span></li>
         <li class="done"><b>Ask questions and get sources</b><span>Done</span></li>
-        <li class="done"><b>Web interface with live progress</b><span>Done</span></li>
+        <li class="done"><b>Web interface with live progress (polling)</b><span>Done</span></li>
         <li class="done"><b>Tests that run on every pull request</b><span>Done</span></li>
         <li class="next"><b>Measure how good the answers are</b><span>Up next</span></li>
         <li><b>Read scanned documents</b><span>Planned</span></li>
@@ -208,6 +208,7 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
         <li><b>The API checks it</b>PDF, text or Markdown, with duplicates rejected</li>
         <li><b>A background worker splits it</b>Chunks of up to 1,500 characters</li>
         <li><b>Each chunk becomes a vector</b>EmbeddingGemma, stored in PostgreSQL</li>
+        <li><b>The page follows along with polling</b>Asks the API every 2.5 seconds and stops when all is done</li>
       </ol>
       <h3>When you ask a question</h3>
       <ol>
