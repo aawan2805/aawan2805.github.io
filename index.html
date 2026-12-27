@@ -193,7 +193,7 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
         <li class="done"><b>Upload and process documents</b><span>Done</span></li>
         <li class="done"><b>Ask questions and get sources</b><span>Done</span></li>
         <li class="done"><b>Web interface with live progress</b><span>Done</span></li>
-        <li class="done"><b>Tests for the API and the web</b><span>Done</span></li>
+        <li class="done"><b>Tests that run on every pull request</b><span>Done</span></li>
         <li class="next"><b>Measure how good the answers are</b><span>Up next</span></li>
         <li><b>Read scanned documents</b><span>Planned</span></li>
         <li><b>Deploy it on AWS</b><span>Planned</span></li>
@@ -225,9 +225,10 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
     <div class="text">
       <p class="badge">Finished</p>
       <h3>EasyOrder</h3>
-      <p class="meta">2023, final degree project. Django, Django REST Framework, Channels, PostgreSQL, Redis, React</p>
+      <p class="meta">2023, final degree project. Django, Django REST Framework, Channels, WebSockets, PostgreSQL, Redis, React</p>
       <p>Ordering for restaurants. Customers scan a QR code at the restaurant, choose from the menu on their phone, leave out ingredients they don’t want, and follow the order until it’s ready.</p>
-      <p>The restaurant gets its own panel for dishes, categories and sales. New orders appear there over WebSockets, without reloading the page.</p>
+      <p>The restaurant gets its own panel for dishes, categories and sales.</p>
+      <p><b>Real time with WebSockets and pub/sub:</b> Django Channels publishes every new order and status change through Redis. The restaurant’s panel and the customer’s phone subscribe to them, so both update without reloading.</p>
       <p><a href="https://github.com/aawan2805/easyorder">Backend on GitHub</a><br><a href="https://github.com/aawan2805/easyorder_webapp">Customer web app on GitHub</a></p>
     </div>
     <div class="pic food">
@@ -281,7 +282,7 @@ footer .links a:first-child:hover{background:var(--red);border-color:var(--red);
       <p>In my own time I go deeper into what sits around the API, such as databases, background jobs and running language models locally. myDoc is where I practise all of it.</p>
     </div>
     <dl>
-      <div><dt>Backend</dt><dd>Python, Django, Django REST Framework, FastAPI, Celery</dd></div>
+      <div><dt>Backend</dt><dd>Python, Django, Django REST Framework, FastAPI, Celery, WebSockets, pub/sub</dd></div>
       <div><dt>Data</dt><dd>PostgreSQL, pgvector, Redis, SQLAlchemy</dd></div>
       <div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, HTML and CSS</dd></div>
       <div><dt>Also used in projects</dt><dd>Docker, Java, Solidity, Ollama</dd></div>
